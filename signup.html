@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | SkillNexus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="projectcs.css">
+</head>
+<body class="bg-slate-900 text-white font-sans min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+
+   
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-green-500/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="w-full max-w-md relative z-10">
+       
+        <div class="text-center mb-8">
+            <a href="projectht.html" class="text-3xl font-black tracking-tighter text-indigo-400">SKILL<span class="text-white">NEXUS</span></a>
+            <p class="text-slate-400 mt-2">Create your account in just a few steps.</p>
+        </div>
+
+       
+        <div class="bg-slate-800/60 p-8 rounded-3xl border border-slate-700 shadow-2xl scale-in">
+            <h2 class="text-2xl font-bold mb-6 text-center">Create Account</h2>
+            
+            <form id="signupForm" class="space-y-5">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-sm font-bold text-slate-400 block mb-2">First Name</label>
+                        <input 
+                            type="text" 
+                            id="firstName"
+                            placeholder="John" 
+                            class="w-full p-4 bg-slate-900 rounded-xl border border-slate-700 focus:border-indigo-500 outline-none transition-colors"
+                            required
+                        >
+                    </div>
+                    <div>
+                        <label class="text-sm font-bold text-slate-400 block mb-2">Last Name</label>
+                        <input 
+                            type="text" 
+                            id="lastName"
+                            placeholder="Doe" 
+                            class="w-full p-4 bg-slate-900 rounded-xl border border-slate-700 focus:border-indigo-500 outline-none transition-colors"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-sm font-bold text-slate-400 block mb-2">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email"
+                        placeholder="you@example.com" 
+                        class="w-full p-4 bg-slate-900 rounded-xl border border-slate-700 focus:border-indigo-500 outline-none transition-colors"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label class="text-sm font-bold text-slate-400 block mb-2">College/University</label>
+                    <select 
+                        id="college"
+                        class="w-full p-4 bg-slate-900 rounded-xl border border-slate-700 focus:border-indigo-500 outline-none transition-colors"
+                        required
+                    >
+                        <option value="">Select your institution</option>
+                        <option value="vit">VIT University</option>
+                        <option value="iit">IIT Delhi</option>
+                        <option value="nit">NIT Trichy</option>
+                        <option value="du">Delhi University</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="text-sm font-bold text-slate-400 block mb-2">Password</label>
+                    <div class="relative">
+                        <input 
+                            type="password" 
+                            id="password"
+                            placeholder="Min. 8 characters" 
+                            class="w-full p-4 bg-slate-900 rounded-xl border border-slate-700 focus:border-indigo-500 outline-none transition-colors pr-12"
+                            required
+                            minlength="8"
+                        >
+                        <button type="button" onclick="togglePassword('password', 'eyeIcon1')" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                            <span id="eyeIcon1">👁️</span>
+                        </button>
+                    </div>
+                    <div class="mt-2">
+                        <div class="flex gap-1">
+                            <div id="str1" class="h-1 flex-1 rounded bg-slate-700"></div>
+                            <div id="str2" class="h-1 flex-1 rounded bg-slate-700"></div>
+                            <div id="str3" class="h-1 flex-1 rounded bg-slate-700"></div>
+                            <div id="str4" class="h-1 flex-1 rounded bg-slate-700"></div>
+                        </div>
+                        <p id="strengthText" class="text-xs text-slate-500 mt-1">Password strength</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-sm font-bold text-slate-400 block mb-2">Confirm Password</label>
+                    <div class="relative">
+                        <input 
+                            type="password" 
+                            id="confirmPassword"
+                            placeholder="Confirm your password" 
+                            class="w-full p-4 bg-slate-900 rounded-xl border border-slate-700 focus:border-indigo-500 outline-none transition-colors pr-12"
+                            required
+                        >
+                        <button type="button" onclick="togglePassword('confirmPassword', 'eyeIcon2')" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                            <span id="eyeIcon2">👁️</span>
+                        </button>
+                    </div>
+                    <p id="matchError" class="text-xs text-red-400 mt-1 hidden">Passwords do not match</p>
+                </div>
+
+                <div>
+                    <label class="text-sm font-bold text-slate-400 block mb-2">Primary Skill Interest</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="flex items-center gap-2 p-3 bg-slate-900 rounded-xl border border-slate-700 cursor-pointer hover:border-indigo-500 transition-colors skill-option">
+                            <input type="radio" name="skill" value="coding" class="accent-indigo-500">
+                            <span>💻 Coding</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-3 bg-slate-900 rounded-xl border border-slate-700 cursor-pointer hover:border-indigo-500 transition-colors skill-option">
+                            <input type="radio" name="skill" value="gaming" class="accent-indigo-500">
+                            <span>🎮 Gaming</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-3 bg-slate-900 rounded-xl border border-slate-700 cursor-pointer hover:border-indigo-500 transition-colors skill-option">
+                            <input type="radio" name="skill" value="design" class="accent-indigo-500">
+                            <span>🎨 Design</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-3 bg-slate-900 rounded-xl border border-slate-700 cursor-pointer hover:border-indigo-500 transition-colors skill-option">
+                            <input type="radio" name="skill" value="editing" class="accent-indigo-500">
+                            <span>🎬 Editing</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-2">
+                    <input type="checkbox" id="terms" class="w-4 h-4 mt-1 accent-indigo-500" required>
+                    <label for="terms" class="text-sm text-slate-400">
+                        I agree to the <a href="#" class="text-indigo-400 hover:underline">Terms of Service</a> and <a href="#" class="text-indigo-400 hover:underline">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <button 
+                    type="submit" 
+                    class="w-full bg-indigo-600 py-4 rounded-xl font-bold hover:bg-indigo-500 transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-indigo-500/20"
+                >
+                    Create Account
+                </button>
+            </form>
+
+            <div class="flex items-center gap-4 my-6">
+                <div class="flex-1 h-px bg-slate-700"></div>
+                <span class="text-slate-500 text-sm">or continue with</span>
+                <div class="flex-1 h-px bg-slate-700"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <button class="flex items-center justify-center gap-2 p-3 bg-slate-900 rounded-xl border border-slate-700 hover:bg-slate-700 transition-colors">
+                    <span>🌐</span>
+                    <span class="font-medium">Google</span>
+                </button>
+                <button class="flex items-center justify-center gap-2 p-3 bg-slate-900 rounded-xl border border-slate-700 hover:bg-slate-700 transition-colors">
+                    <span>📘</span>
+                    <span class="font-medium">GitHub</span>
+                </button>
+            </div>
+
+            <p class="text-center mt-6 text-slate-400">
+                Already have an account? 
+                <a href="login.html" class="text-indigo-400 font-bold hover:underline">Log in</a>
+            </p>
+        </div>
+
+        <p class="text-center mt-6">
+            <a href="projectht.html" class="text-slate-400 hover:text-indigo-400 transition-colors">← Back to Home</a>
+        </p>
+    </div>
+
+    <script>
+        function togglePassword(inputId, iconId) {
+            const passwordInput = document.getElementById(inputId);
+            const eyeIcon = document.getElementById(iconId);
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.textContent = '👁️';
+            }
+        }
+
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            let strength = 0;
+            
+            if (password.length >= 8) strength++;
+            if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength++;
+            if (password.match(/\d/)) strength++;
+            if (password.match(/[^a-zA-Z\d]/)) strength++;
+            
+            const colors = ['bg-red-500', 'bg-orange-500', 'bg-yellow-500', 'bg-green-500'];
+            const texts = ['Weak', 'Fair', 'Good', 'Strong'];
+            
+            for (let i = 1; i <= 4; i++) {
+                const bar = document.getElementById('str' + i);
+                bar.className = 'h-1 flex-1 rounded ' + (i <= strength ? colors[strength - 1] : 'bg-slate-700');
+            }
+            
+            document.getElementById('strengthText').textContent = strength > 0 ? texts[strength - 1] : 'Password strength';
+            document.getElementById('strengthText').className = 'text-xs mt-1 ' + (strength > 0 ? colors[strength - 1].replace('bg-', 'text-') : 'text-slate-500');
+        });
+
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            const matchError = document.getElementById('matchError');
+            
+            if (confirmPassword && password !== confirmPassword) {
+                matchError.classList.remove('hidden');
+                this.classList.add('border-red-500');
+            } else {
+                matchError.classList.add('hidden');
+                this.classList.remove('border-red-500');
+            }
+        });
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const college = document.getElementById('college').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const skill = document.querySelector('input[name="skill"]:checked');
+            const terms = document.getElementById('terms').checked;
+            
+            // Validation
+            if (password !== confirmPassword) {
+                alert('Passwords do not match. Please try again.');
+                return;
+            }
+            
+            if (!skill) {
+                alert('Please select a primary skill interest.');
+                return;
+            }
+            
+            if (!terms) {
+                alert('Please accept the Terms of Service to continue.');
+                return;
+            }
+            
+            const userData = {
+                firstName,
+                lastName,
+                email,
+                college,
+                skill: skill.value,
+                loggedIn: true,
+                points: 100 
+            };
+            
+            localStorage.setItem('skillnexus_user', JSON.stringify(userData));
+            
+            alert('Account created successfully! You have received 100 welcome points.');
+            window.location.href = 'projectht.html';
+        });
+
+        document.querySelectorAll('.skill-option input').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('.skill-option').forEach(label => {
+                    label.classList.remove('border-indigo-500', 'bg-indigo-500/10');
+                });
+                if (this.checked) {
+                    this.closest('.skill-option').classList.add('border-indigo-500', 'bg-indigo-500/10');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

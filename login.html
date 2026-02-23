@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SkillNexus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="projectcs.css">
+</head>
+<body class="bg-slate-900 text-white font-sans min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+    
+   
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="w-full max-w-md relative z-10">
+        
+        <div class="text-center mb-8">
+            <a href="projectht.html" class="text-3xl font-black tracking-tighter text-indigo-400">SKILL<span class="text-white">NEXUS</span></a>
+            <p class="text-slate-400 mt-2">Welcome back. Please log in to continue.</p>
+        </div>
+
+        
+        <div class="bg-slate-800/60 p-8 rounded-3xl border border-slate-700 shadow-2xl scale-in">
+            <h2 class="text-2xl font-bold mb-6 text-center">Log in</h2>
+            
+            <form id="loginForm" class="space-y-5">
+                <div>
+                    <label class="text-sm font-bold text-slate-400 block mb-2">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email"
+                        placeholder="you@example.com" 
+                        class="w-full p-4 bg-slate-900 rounded-xl border border-slate-700 focus:border-indigo-500 outline-none transition-colors"
+                        required
+                    >
+                </div>
+                
+                <div>
+                    <label class="text-sm font-bold text-slate-400 block mb-2">Password</label>
+                    <div class="relative">
+                        <input 
+                            type="password" 
+                            id="password"
+                            placeholder="••••••••" 
+                            class="w-full p-4 bg-slate-900 rounded-xl border border-slate-700 focus:border-indigo-500 outline-none transition-colors pr-12"
+                            required
+                        >
+                        <button type="button" onclick="togglePassword()" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                            <span id="eyeIcon">👁️</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between text-sm">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 accent-indigo-500">
+                        <span class="text-slate-400">Remember me</span>
+                    </label>
+                    <a href="#" class="text-indigo-400 hover:underline">Forgot password?</a>
+                </div>
+
+                <button 
+                    type="submit" 
+                    class="w-full bg-indigo-600 py-4 rounded-xl font-bold hover:bg-indigo-500 transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-indigo-500/20"
+                >
+                    Log In
+                </button>
+            </form>
+
+            
+            <div class="flex items-center gap-4 my-6">
+                <div class="flex-1 h-px bg-slate-700"></div>
+                <span class="text-slate-500 text-sm">or use</span>
+                <div class="flex-1 h-px bg-slate-700"></div>
+            </div>
+
+            
+            <div class="grid grid-cols-2 gap-4">
+                <button class="flex items-center justify-center gap-2 p-3 bg-slate-900 rounded-xl border border-slate-700 hover:bg-slate-700 transition-colors">
+                    <span>🌐</span>
+                    <span class="font-medium">Google</span>
+                </button>
+                <button class="flex items-center justify-center gap-2 p-3 bg-slate-900 rounded-xl border border-slate-700 hover:bg-slate-700 transition-colors">
+                    <span>📘</span>
+                    <span class="font-medium">GitHub</span>
+                </button>
+            </div>
+
+            
+            <p class="text-center mt-6 text-slate-400">
+                Don't have an account? 
+                <a href="signup.html" class="text-indigo-400 font-bold hover:underline">Sign up</a>
+            </p>
+        </div>
+
+        
+        <p class="text-center mt-6">
+            <a href="projectht.html" class="text-slate-400 hover:text-indigo-400 transition-colors">← Back to Home</a>
+        </p>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.textContent = '👁️';
+            }
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            
+            if (email && password) {
+                
+                localStorage.setItem('skillnexus_user', JSON.stringify({ email: email, loggedIn: true }));
+                
+                
+                alert('Login successful. Redirecting...');
+                window.location.href = 'projectht.html';
+            }
+        });
+
+    
+        window.onload = function() {
+            const user = localStorage.getItem('skillnexus_user');
+            if (user) {
+                const userData = JSON.parse(user);
+                if (userData.loggedIn) {
+                    document.getElementById('email').value = userData.email;
+                }
+            }
+        };
+    </script>
+</body>
+</html>
